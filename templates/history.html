@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saved Quiz - QuizGen AI</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        display: flex;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(120, 119, 198, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 107, 107, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 40%,
+            rgba(64, 224, 208, 0.2) 0%,
+            transparent 50%
+          );
+        animation: gradientShift 10s ease-in-out infinite;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      .sidebar {
+        width: 280px;
+        background: rgba(44, 62, 80, 0.95);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        padding-top: 30px;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+      }
+
+      .sidebar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(52, 73, 94, 0.8) 0%,
+          rgba(44, 62, 80, 0.9) 100%
+        );
+        z-index: -1;
+      }
+
+      .sidebar h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #f1c40f, #f39c12);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(241, 196, 15, 0.5);
+        position: relative;
+      }
+
+      .sidebar h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #f1c40f, transparent);
+        border-radius: 2px;
+      }
+
+      .sidebar a {
+        padding: 18px 25px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.9);
+        display: block;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border-radius: 12px;
+        margin: 5px 15px;
+        font-weight: 500;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .sidebar a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.6s;
+      }
+
+      .sidebar a:hover {
+        background: rgba(52, 73, 94, 0.8);
+        color: white;
+        transform: translateX(5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .sidebar a:hover::before {
+        left: 100%;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 50px;
+        overflow-y: auto;
+        position: relative;
+        z-index: 5;
+        height: 100vh;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 35px;
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        position: relative;
+      }
+
+      .page-header::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #ffffff, transparent);
+        border-radius: 2px;
+      }
+
+      .quiz-card {
+        padding: 50px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1),
+          0 0 0 1px rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        line-height: 1.7;
+        color: #2c3e50;
+      }
+
+      .quiz-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+        background-size: 200% 100%;
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+      }
+
+      .quiz-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+      }
+
+      .quiz-meta {
+        font-size: 1rem;
+        color: #7f8c8d;
+        margin-bottom: 25px;
+        padding: 15px 20px;
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+      }
+
+      .quiz-question {
+        margin-bottom: 30px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 15px;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .quiz-question:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .question-text {
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #2c3e50;
+        font-size: 1.1rem;
+      }
+
+      .quiz-options {
+        margin-left: 20px;
+      }
+
+      .quiz-option {
+        margin-bottom: 12px;
+        position: relative;
+        padding-left: 35px;
+        padding: 12px 12px 12px 35px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .quiz-option:hover {
+        background: rgba(102, 126, 234, 0.05);
+        transform: translateX(3px);
+      }
+
+      .correct-answer {
+        color: #27ae60;
+        font-weight: 600;
+        background: rgba(39, 174, 96, 0.1);
+      }
+
+      .quiz-option:before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        border: 2px solid #ddd;
+        border-radius: 50%;
+        background: white;
+        transition: all 0.3s ease;
+      }
+
+      .correct-answer:before {
+        background: #27ae60;
+        border-color: #27ae60;
+        box-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+      }
+
+      .answer-explanation {
+        margin-top: 15px;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: #555;
+        display: none;
+        border-left: 4px solid #667eea;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .show-explanation {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #667eea;
+        cursor: pointer;
+        text-decoration: underline;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .show-explanation:hover {
+        color: #764ba2;
+        transform: translateX(3px);
+      }
+
+      .quiz-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 15px;
+      }
+
+      .action-btn {
+        padding: 16px 30px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .action-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.6s;
+      }
+
+      .action-btn:hover::before {
+        left: 100%;
+      }
+
+      .download-btn {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+      }
+
+      .download-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(52, 152, 219, 0.4);
+      }
+
+      .print-btn {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        color: white;
+        box-shadow: 0 8px 25px rgba(149, 165, 166, 0.3);
+      }
+
+      .print-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(149, 165, 166, 0.4);
+      }
+
+      body,
+      html {
+        overflow: hidden;
+        height: 100%;
+      }
+
+      /* Enhanced scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #764ba2, #667eea);
+      }
+
+      /* Floating particles animation */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .loading-message {
+        text-align: center;
+        padding: 50px;
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+      }
+
+      .error-message {
+        text-align: center;
+        padding: 50px;
+        color: #e74c3c;
+        font-size: 1.2rem;
+        background: rgba(231, 76, 60, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(231, 76, 60, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Sidebar Dashboard -->
+    <div class="sidebar">
+      <h2>QuizGen AI</h2>
+      <a href="/">🏠 Home</a>
+      <a href="/quiz">📤 Upload Quiz</a>
+      <a href="/quizzes">📚 Recent Quiz</a>
+      <a href="/prompt">📤 Prompt Based Quiz</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="container">
+        <h1 class="page-header">Recent Saved Quiz</h1>
+        <div id="quizContainer">
+          <div class="loading-message">Loading saved quiz...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Create floating particles
+      function createParticles() {
+        const particles = document.getElementById("particles");
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.animationDelay = Math.random() * 6 + "s";
+          particle.style.animationDuration = Math.random() * 3 + 4 + "s";
+          particles.appendChild(particle);
+        }
+      }
+
+      // Initialize particles
+      createParticles();
+
+      const container = document.getElementById("quizContainer");
+      const quiz = localStorage.getItem("generatedQuiz");
+
+      function formatQuizContent(quizText) {
+        // Split the quiz into questions
+        const questions = quizText.split(/\n\n+/);
+        let html = `
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <h2 class="quiz-title">Saved Quiz</h2>
+        </div>
+        <div class="quiz-meta">
+          Recently Generated Quiz - Saved in Local Storage
+        </div>
+    `;
+
+        let questionNumber = 1;
+
+        questions.forEach((questionBlock) => {
+          if (!questionBlock.trim()) return;
+
+          const lines = questionBlock.split("\n").filter((line) => line.trim());
+          if (lines.length < 2) return;
+
+          const question = lines[0];
+          const options = lines.slice(1);
+          let hasExplanation = false;
+
+          html += `<div class="quiz-question">
+        <div class="question-text">${questionNumber}. ${question.replace(
+            /^\d+\.\s*/,
+            ""
+          )}</div>
+        <div class="quiz-options">`;
+
+          options.forEach((option) => {
+            if (option.includes("Answer:") || option.includes("Explanation:")) {
+              // Handle answer or explanation
+              if (option.includes("Explanation:")) {
+                hasExplanation = true;
+                const explanation = option.replace("Explanation:", "").trim();
+                html += `<div class="answer-explanation">
+              <strong>Explanation:</strong> ${explanation}
+            </div>`;
+              }
+              return;
+            }
+
+            const isCorrect =
+              option.includes("✓") || option.includes("(correct)");
+            const cleanOption = option
+              .replace("✓", "")
+              .replace("(correct)", "")
+              .trim();
+
+            html += `<div class="quiz-option ${
+              isCorrect ? "correct-answer" : ""
+            }">
+          ${cleanOption}
+        </div>`;
+          });
+
+          html += `</div>`;
+
+          if (hasExplanation) {
+            html += `<div class="show-explanation" onclick="toggleExplanation(this)">Show explanation</div>`;
+          }
+
+          html += `</div>`;
+          questionNumber++;
+        });
+
+        html += `
+      <div class="quiz-actions">
+        <button class="action-btn download-btn" onclick="downloadQuiz()">Download Quiz</button>
+        <button class="action-btn print-btn" onclick="window.print()">Print Quiz</button>
+      </div>
+    `;
+
+        html += `</div>`;
+        return html;
+      }
+
+      function toggleExplanation(element) {
+        const explanation =
+          element.previousElementSibling.querySelector(".answer-explanation") ||
+          element.parentElement.querySelector(".answer-explanation");
+        if (explanation) {
+          if (explanation.style.display === "block") {
+            explanation.style.display = "none";
+            element.textContent = "Show explanation";
+          } else {
+            explanation.style.display = "block";
+            element.textContent = "Hide explanation";
+          }
+        }
+      }
+
+      function downloadQuiz() {
+        const quizText = container.innerText;
+        const blob = new Blob([quizText], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "saved-quiz.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      if (!quiz) {
+        container.innerHTML = `<div class="error-message">No quiz saved in local storage.</div>`;
+      } else {
+        try {
+          const quizData = JSON.parse(quiz);
+          const quizText = quizData.quiz;
+
+          if (!quizText) {
+            container.innerHTML = `<div class="error-message">Quiz content not found.</div>`;
+          } else {
+            container.innerHTML = formatQuizContent(quizText);
+          }
+        } catch (error) {
+          container.innerHTML = `<div class="error-message">Error parsing quiz data.</div>`;
+          console.error("Parsing error:", error);
+        }
+      }
+    </script>
+  </body>
+</html>

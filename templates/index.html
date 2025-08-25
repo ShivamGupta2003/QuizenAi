@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizGen AI - Smart Quiz Generation from Any Document</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      margin-top: auto;
+      width: 100%;
+    }
+  </style>
+  <body>
+    <div class="bg-animation">
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
+      <div class="dna-helix">
+        <div class="dna-strand"></div>
+        <div class="dna-strand"></div>
+      </div>
+    </div>
+
+    <header>
+      <nav class="container">
+        <div class="logo">QuizGen AI</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>AI-Powered Quiz Generation</h1>
+          <p>
+            Turn documents or topics into interactive quizzes using advanced AI
+            and Retrieval-Augmented Generation technology.
+          </p>
+
+          <a href="http://127.0.0.1:5000/quiz" class="cta-button"
+            >Generate Quiz Now</a
+          >
+        </div>
+      </div>
+      <div class="medical-animation">
+        <div class="heartbeat"></div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <h2
+          class="reveal"
+          style="
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #40e0d0, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          "
+        >
+          Powerful Features
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon">🧠</div>
+            <h3>AI-Driven Quiz Generation</h3>
+            <p>
+              Generate multiple-choice questions from any document using
+              LangChain and OpenAI’s LLM models.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Results</h3>
+            <p>
+              Upload and generate quizzes within seconds with blazing-fast
+              backend processing.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">📚</div>
+            <h3>Document-Based Learning</h3>
+            <p>
+              Upload study materials, notes, or PDFs and convert them into
+              interactive learning tools.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">🎯</div>
+            <h3>Customizable Questions</h3>
+            <p>
+              Choose the number of questions and topics you want the quiz to
+              focus on.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">🔍</div>
+            <h3>Context-Aware Accuracy</h3>
+            <p>
+              Uses Retrieval-Augmented Generation to ensure question relevance
+              and answer accuracy.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">🌐</div>
+            <h3>Multi-Format Support</h3>
+            <p>
+              Upload PDFs, text files, or type in custom content to generate
+              quizzes on the fly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>QuizGen AI</h3>
+            <p>
+              Redefining learning with AI-powered quiz generation from documents
+              and topics.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: hello@quizgen.ai</p>
+            <p>Phone: +1 (555) 987-6543</p>
+            <p>Address: 456 AI Lane, Knowledge City, KN 45678</p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#privacy">Privacy Policy</a><br />
+            <a href="#terms">Terms of Service</a><br />
+            <a href="#support">Support</a><br />
+            <a href="#api">API Documentation</a>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" title="Facebook">📘</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="GitHub">🐙</a>
+        </div>
+        <p style="margin-top: 30px; opacity: 0.6">
+          &copy; 2025 QuizGen AI. All rights reserved.
+        </p>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
